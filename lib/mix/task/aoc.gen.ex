@@ -6,8 +6,6 @@ defmodule Mix.Tasks.Aoc.Gen do
 
   import Mix.Generator
 
-  require Aoc
-
   @requirements ["app.start"]
 
   def run(args) do
