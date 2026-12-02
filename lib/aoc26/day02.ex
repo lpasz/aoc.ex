@@ -3,12 +3,9 @@ defmodule Aoc26.Day02 do
 
   require Aoc
 
-  @path String.codepoints("oygbvr")
-  @full_path @path |> List.duplicate(10_000) |> List.flatten()
-
-  @order @path
-         |> Enum.with_index()
-         |> Map.new()
+  @colors "oygbvr" |> String.codepoints() |> Enum.with_index()
+  @path Map.new(@colors, fn {k, v} -> {v, k} end)
+  @order Map.new(@colors)
 
   @doc ~S"""
   ## Examples
@@ -16,10 +13,7 @@ defmodule Aoc26.Day02 do
     3963
   """
   def part1(file_path) do
-    file_path
-    |> Aoc.get_input()
-    |> String.codepoints()
-    |> program()
+    file_path |> Aoc.get_input() |> String.codepoints() |> program()
   end
 
   @doc ~S"""
@@ -28,18 +22,18 @@ defmodule Aoc26.Day02 do
     6427
   """
   def part2(file_path) do
-    file_path
-    |> Aoc.get_input()
-    |> String.codepoints()
-    |> Enum.sort_by(&Map.get(@order, &1), :desc)
-    |> program()
+    file_path |> Aoc.get_input() |> String.codepoints() |> Enum.sort_by(&Map.fetch!(@order, &1), :desc) |> program()
   end
 
-  defp program(instructions, [color | colors] \\ @full_path, cnt \\ 0) do
+  defp color(n) do
+    Map.fetch!(@path, rem(n, 6))
+  end
+
+  defp program(instructions, cnt \\ 0) do
     cond do
       Enum.empty?(instructions) -> cnt
-      color == hd(instructions) -> instructions |> tl() |> program(colors, cnt + 1)
-      :else -> program(instructions, colors, cnt + 1)
+      color(cnt) == hd(instructions) -> instructions |> tl() |> program(cnt + 1)
+      :else -> program(instructions, cnt + 1)
     end
   end
 end
