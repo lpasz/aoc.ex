@@ -15,9 +15,9 @@ defmodule Aoc26.Day01 do
     |> Aoc.get_input()
     |> Aoc.extract_numbers()
     |> Enum.frequencies()
-    |> Enum.sort_by(fn {k, v} -> v end, :desc)
+    |> Enum.sort_by(fn {_k, v} -> v end, :desc)
     |> Enum.take(3)
-    |> Enum.map(fn {k, v} -> k end)
+    |> Enum.map(fn {k, _v} -> k end)
     |> Enum.product()
   end
 
@@ -33,9 +33,9 @@ defmodule Aoc26.Day01 do
     |> Aoc.get_input()
     |> Aoc.extract_numbers()
     |> Enum.frequencies()
-    |> Enum.sort_by(fn {k, v} -> v end, :asc)
+    |> Enum.sort_by(fn {_k, v} -> v end, :asc)
     |> Enum.take(3)
-    |> Enum.map(fn {k, v} -> k end)
+    |> Enum.map(fn {k, _v} -> k end)
     |> Enum.product()
   end
 end
