@@ -254,6 +254,24 @@ defmodule Aoc do
     :math.sqrt(x ** 2 + y ** 2 + z ** 2)
   end
 
+  @type point :: {number(), number()}
+  @type vector :: {number(), number()}
+
+  @spec vector(point(), point()) :: vector()
+  def vector({px, py}, {qx, qy}) do
+    {qx - px, qy - py}
+  end
+
+  @spec rotate_90(vector()) :: vector()
+  def rotate_90({x, y}) do
+    {-y, x}
+  end
+
+  @spec sum(point(), vector()) :: point()
+  def sum({px, py}, {qx, qy}) do
+    {px + qx, py + qy}
+  end
+
   def digits_to_number(digits) do
     Enum.reduce(digits, 0, fn d, acc -> acc * 10 + d end)
   end
