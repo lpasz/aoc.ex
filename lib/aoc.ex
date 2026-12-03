@@ -254,7 +254,6 @@ defmodule Aoc do
     :math.sqrt(x ** 2 + y ** 2 + z ** 2)
   end
 
-  @type point :: {number(), number()}
   @type vector :: {number(), number()}
 
   @spec vector(point(), point()) :: vector()
