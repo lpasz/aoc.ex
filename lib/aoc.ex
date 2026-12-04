@@ -470,4 +470,6 @@ defmodule Aoc do
       Enum.reduce(row, 0, fn bit, acc -> acc <<< 1 ||| bit end)
     end
   end
+
+  def one?(coll), do: Enum.count(coll) == 1
 end
